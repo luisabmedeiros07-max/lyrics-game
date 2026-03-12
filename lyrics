@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Chase Atlantic Lyrics Game</title>
+<style>
+body{font-family:Arial;background:#0f172a;color:white;text-align:center;margin:0}
+header{background:#020617;padding:20px}
+#container{max-width:900px;margin:auto;padding:30px}
+select,input,button{padding:10px;font-size:16px;margin:5px}
+#line{font-size:26px;margin:30px 0}
+#result{font-size:18px;margin-top:10px}
+#score{font-size:18px;margin-top:10px}
+iframe{margin-top:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎵 Chase Atlantic Lyrics Game</h1>
+<p>Escolha uma música e complete a palavra que falta</p>
+<select id="songSelect" onchange="loadSong()">
+<option value="paranoid">Paranoid</option>
+<option value="youtoo">YOU TOO</option>
+<option value="lostagain">I Think I'm Lost Again</option>
+<option value="disconnected">Disconnected</option>
+<option value="whatucallthat">What U Call That</option>
+<option value="escort">Escort</option>
+<option value="empty">Empty</option>
+<option value="remindme">Remind Me</option>
+</select>
+</header>
+
+<div id="container">
+
+<div id="player"></div>
+
+<p id="line"></p>
+
+<input id="answer" placeholder="Digite a palavra" />
+<button onclick="checkAnswer()">Enviar</button>
+
+<p id="result"></p>
+<p id="score"></p>
+
+</div>
+
+<script>
+
+let songs={
+
+paranoid:{
+video:"https://www.youtube.com/embed/placeholder",
+lyrics:[
+{text:"I'm feeling so ____ tonight",answer:"paranoid"},
+{text:"Voices in my ____ again",answer:"head"},
+{text:"I don't trust the ____ around me",answer:"people"}
+]
+},
+
+youtoo:{
+video:"https://www.youtube.com/embed/placeholder",
+lyrics:[
+{text:"Maybe you're broken ____",answer:"too"},
+{text:"I see the ____ in your eyes",answer:"pain"},
+{text:"Tell me what you're running ____",answer:"from"}
+]
+},
+
+lostagain:{
+video:"https://www.youtube.com/embed/placeholder",
+lyrics:[
+{text:"I think I'm ____ again",answer:"lost"},
+{text:"Walking through the ____ alone",answer:"night"},
+{text:"Trying to find my way ____",answer:"home"}
+]
+},
+
+disconnected:{
+video:"https://www.youtube.com/embed/placeholder",
+lyrics:[
+{text:"I'm feeling ____ from everything",answer:"disconnected"},
+{text:"Voices fade into the ____",answer:"dark"},
+{text:"I just need some ____ tonight",answer:"peace"}
+]
+},
+
+whatucallthat:{
+video:"https://www.youtube.com/embed/placeholder",
+lyrics:[
+{text:"Tell me what you ____ that",answer:"call"},
+{text:"Diamonds dancing on my ____",answer:"neck"},
+{text:"Everything is feeling so ____",answer:"different"}
+]
+},
+
+escort:{
+video:"https://www.youtube.com/embed/placeholder",
+lyrics:[
+{text:"She said meet me at the ____",answer:"hotel"},
+{text:"Money falling like ____",answer":"rain"},
+{text:"Everything feels like a ____",answer":"dream"}
+]
+},
+
+empty:{
+video:"https://www.youtube.com/embed/placeholder",
+lyrics:[
+{text:"I've been feeling so ____",answer":"empty"},
+{text:"Nothing ever fills the ____",answer":"space"},
+{text:"Looking for a better ____",answer":"place"}
+]
+},
+
+remindme:{
+video:"https://www.youtube.com/embed/placeholder",
+lyrics:[
+{text:"Baby please ____ me",answer":"remind"},
+{text:"Why I fell for you that ____",answer":"night"},
+{text:"Memories stuck in my ____",answer":"mind"}
+]
+}
+
+};
+
+let currentSong;
+let currentLine=0;
+let score=0;
+
+function loadSong(){
+
+let selected=document.getElementById("songSelect").value;
+currentSong=songs[selected];
+
+currentLine=0;
+score=0;
+
+if(currentSong.video.includes("placeholder")){
+ document.getElementById("player").innerHTML="<p>Adicione o link do vídeo do YouTube da música no código.</p>";
+}else{
+ document.getElementById("player").innerHTML=`<iframe width="560" height="315" src="${currentSong.video}" allowfullscreen></iframe>`;
+}
+
+loadLine();
+updateScore();
+
+}
+
+function loadLine(){
+
+if(currentLine>=currentSong.lyrics.length){
+ document.getElementById("line").innerText="🎉 Música completa!";
+ return;
+}
+
+
+document.getElementById("line").innerText=currentSong.lyrics[currentLine].text;
+
+document.getElementById("answer").value="";
+
+document.getElementById("result").innerText="";
+
+}
+
+function checkAnswer(){
+
+let input=document.getElementById("answer").value.toLowerCase().trim();
+let correct=currentSong.lyrics[currentLine].answer;
+
+if(input===correct){
+ score++;
+ document.getElementById("result").innerText="✅ Correto";
+ currentLine++;
+ updateScore();
+ setTimeout(loadLine,700);
+}else{
+ document.getElementById("result").innerText="❌ Tente novamente";
+}
+
+}
+
+function updateScore(){
+ document.getElementById("score").innerText="Pontuação: "+score;
+}
+
+loadSong();
+
+</script>
+
+</body>
+</html>
